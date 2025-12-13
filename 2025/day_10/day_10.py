@@ -1,4 +1,5 @@
-from itertools import combinations, combinations_with_replacement
+from itertools import combinations
+from z3 import Int, Optimize, Sum
 
 
 f = [
@@ -30,18 +31,25 @@ def results_btns(btns):
         nb ^= x
     return nb
 
+def solve_machine_part2(btns2, jolts):
+    opt = Optimize()
 
-def get_res(to_push, lenght):
-    l = [0 for _ in range(lenght)]
-    for btns in to_push:
-        for b in btns:
-            l[b] += 1
-    return l
+    presses = [Int(f"x{i}") for i in range(len(btns2))]
+    for x in presses:
+        opt.add(x >= 0)
 
-def press_btn(btn, jolts):
-    for b in btn:
-        jolts[b] -= 1
-    return jolts
+    for i, target in enumerate(jolts):
+        btns_results = [
+            presses[j]
+            for j, btn in enumerate(btns2)
+            if i in btn
+        ]
+        opt.add(Sum(btns_results) == target)
+
+    opt.minimize(Sum(presses))
+    opt.check()
+    model = opt.model()
+    return sum(model[x].as_long() for x in presses)
 
 
 grid = []
@@ -72,32 +80,8 @@ for light, buttons, btns2, jolts, len_lig in grid:
                 found = True
                 part1 += length
                 break
+    part2 += solve_machine_part2(btns2, jolts)
 
-    # length = -1
-    # while not -1 in jolts:
-    #     length += 1
-    #     jolts = press_btn(btns2[0], jolts)
-    # for e in btns2[0]:
-    #     jolts[e] += 1
-
-
-    # found = False
-    # l2 = 0
-    # while not found:
-    #     l2 += 1
-    #     possibilities = list(combinations_with_replacement(btns2[1:], l2))
-    #     for pos in possibilities:
-    #         res = get_res(pos, len_lig)
-    #         if res == jolts:
-    #             found = True
-    #             break
-    #     if l2 > 13:
-    #         for e in btns2[0]:
-    #             jolts[e] += 1
-    #         length -= 1
-    #         l2 = 0
-    #     print(length, l2)
-    # part2 += length + l2
 
 print(part1)
 print(part2)
