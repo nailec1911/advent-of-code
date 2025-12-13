@@ -1,16 +1,14 @@
 # Advent of Code 2024 🎄
 
-My solutions for [advent of code](https://adventofcode.com) 2024
+My solutions for [advent of code](https://adventofcode.com/2024) 2024
 
 This year I'm in my third year at Epitech (IT school). At the beginig I thought I could not do the 25 days (because I have projects to do for my school),
 but I managed to do the 25 days.
 
-This year, I wanted to solve all 25 days of coding puzzles while balancing my third year at Epitech (an IT school in France). Initially, I wasn't sure if I could complete all the challenges due to a lack of time, but I’m thrilled to have successfully completed all 25 days!
-
 ## Details
 
 My objective was to achieve a good score. Hence my choice of python, a language I know well (like C or Cpp), that allows me to go fast (not like C), and where I wanted to improve my skills. \
-This involved a daily commitment to wake up at 6 AM (France time, it was the harest part), to tackle the challenges right when they were released, all starting my regular schoolwork.
+This involved a daily commitment to wake up at 6 AM (France time, it was the hardest part), to tackle the challenges right when they were released, all before starting my regular schoolwork.
 
 To streamline the process and save time, I created a custom script that:
 - Automatically downloads the input for the day.
