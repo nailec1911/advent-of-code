@@ -1,0 +1,1 @@
+print('part 2:', len((f:=open("input.txt").read()[:-1])) * 6 - max(map('rvbgyo'.index, set(f))), '\npart 1:', sum((b - a - 1) % 6 + 1 for l in [[*map('roygbv'.index, 'r'+f)]] for a,b in zip(l, l[1:])))
